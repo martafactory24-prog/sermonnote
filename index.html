@@ -2,62 +2,65 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>Sermon Notes - Win98 [JSON Edition]</title>
+<title>Sermon Notes - Win98 [Tablet Edition]</title>
 <style>
+/* 1. 기본 색상 및 폰트 설정 */
 :root {
     --win-bg:#c0c0c0;--win-face:#dfdfdf;--win-off-white:#f5f5dc;
     --win-border-light:#ffffff;--win-border-dark:#808080;--win-border-deep:#000000;--win-blue:#000080;
 }
 body { background:#008080; font-family:Tahoma, sans-serif; margin:10px; font-size:14px; color:#000; }
 
-/* 메인 윈도우 크기 태블릿 대응 */
+/* 2. 메인 창 설정 (태블릿 대응 너비) */
 .window { 
     background:var(--win-bg); border:2px solid; 
     border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light);
-    padding:2px; width:98%; max-width:1200px; margin:0 auto; 
+    padding:2px; width:95%; max-width:1150px; margin:10px auto; 
 }
 
 .title-bar { background:var(--win-blue); color:#fff; padding:5px 8px; display:flex; justify-content:space-between; font-weight:bold; font-size:14px; }
-.content { display:flex; gap:8px; padding:10px; flex-wrap: wrap; } /* 태블릿에서 줄바꿈 대응 */
+.content { display:flex; gap:10px; padding:10px; flex-wrap: wrap; justify-content: center; }
 
+/* 3. 입력창 공통 스타일 (미색 배경) */
 .input-box { 
     background:var(--win-off-white); border:2px solid; 
     border-color:var(--win-border-dark) var(--win-border-light) var(--win-border-light) var(--win-border-dark);
-    padding:8px; font-size:15px; outline:none; /* 입력창 폰트 키움 */
+    padding:8px; font-size:16px; outline:none; box-sizing: border-box;
 }
 
-/* 사이드바 너비 조정 */
-.sidebar { width: 300px; display:flex; flex-direction:column; gap:10px; }
-.bible-panel { width: 350px; display:flex; flex-direction:column; }
+/* 4. 좌측 달력/목록 영역 */
+.sidebar { width: 280px; display:flex; flex-direction:column; gap:10px; flex-shrink: 0; }
+.calendar-card { background:var(--win-face); border:1px solid #808080; padding:5px; }
+.day { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; cursor: pointer; background:#fff; font-size:15px; }
+.sun { color: red !important; }
+.sat { color: blue !important; }
+.has-note { font-weight:bold; background: #dcdcdc !important; border: 1px dotted #808080; }
+.selected-day { background: var(--win-blue) !important; color: white !important; }
 
-/* 성경 본문 가독성 핵심 수정 */
+.saved-notes-list { height:200px; background:#fff; border:2px inset #808080; margin-top:5px; overflow-y:auto; }
+.note-item { padding:8px; border-bottom:1px solid #eee; cursor:pointer; font-size:14px; }
+.note-item:hover { background:var(--win-blue); color:#fff }
+
+/* 5. 중앙 성경 보기 영역 */
+.bible-panel { width: 320px; display:flex; flex-direction:column; flex-shrink: 0; }
 .bible-view { 
     flex:1; background:#fff; border:2px inset #808080; padding:15px; 
-    overflow-y:auto; min-height: 300px; 
-    font-size:18px; /* 성경 본문 폰트 대폭 확대 */
-    line-height:1.8; letter-spacing: -0.5px;
-}
-.bible-view b { color:#2b4b9b; margin-right:8px; font-size:14px; }
-
-/* 달력 숫자 크기 조정 */
-.day { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size:16px; font-weight:bold; }
-
-/* 리스트 항목 가독성 */
-.note-item { padding:8px; border-bottom:1px solid #eee; font-size:14px; }
-
-/* 설교 기록 본문 폰트 확대 */
-.main-editor { flex:1; display:flex; flex-direction:column; gap:10px; min-width: 400px; }
-textarea { 
-    flex:1; min-height:350px; font-family: 'Malgun Gothic', sans-serif; 
-    font-size:18px; /* 기록장 폰트 대폭 확대 */
-    line-height:1.6; padding:15px;
+    overflow-y:auto; min-height: 350px; font-size:18px; line-height:1.7; /* 태블릿 가독성용 큰 폰트 */
 }
 
+/* 6. 우측 설교 노트 영역 (제목칸 반토막 해결) */
+.main-editor { flex: 1; min-width: 350px; display:flex; flex-direction:column; gap:10px; }
+#titleInput { width: 100% !important; display: block; } /* 제목칸 100% */
+#noteContent { width: 100% !important; flex:1; min-height: 400px; font-size:18px; line-height:1.6; padding:15px; } /* 본문칸 100% */
+
+/* 7. 버튼 스타일 */
 button { 
     padding:6px 12px; border:2px solid; 
     border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light);
     background:var(--win-bg); cursor:pointer; font-size:14px; font-weight:bold;
 }
+button:active { border-color:var(--win-border-deep) var(--win-border-light) var(--win-border-light) var(--win-border-deep); }
+.page-btn { padding: 2px 6px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -68,32 +71,34 @@ button {
     </div>
 
     <div class="content">
-        <!-- 좌측: 달력 & 페이지네이션 목록 -->
+        <!-- 사이드바 -->
         <div class="sidebar">
-            <div style="display:flex; align-items:center; justify-content:center; margin-bottom:5px; background:var(--win-face); padding:5px; border:1px solid #808080;">
-                <button onclick="moveMonth(-1)"><</button>
-                <span id="currentMonth" style="font-weight:bold; margin:0 10px;"></span>
-                <button onclick="moveMonth(1)">></button>
+            <div class="calendar-card">
+                <div style="display:flex; align-items:center; justify-content:center; margin-bottom:5px;">
+                    <button onclick="moveMonth(-1)"><</button>
+                    <span id="currentMonth" style="font-weight:bold; margin:0 10px;"></span>
+                    <button onclick="moveMonth(1)">></button>
+                </div>
+                <div id="calendarGrid" style="display:grid; grid-template-columns:repeat(7,1fr); border:2px inset #808080; background:#fff; padding:2px;"></div>
             </div>
-            <div id="calendarGrid" style="display:grid; grid-template-columns:repeat(7,1fr); border:2px inset #808080; background:#fff; padding:2px;"></div>
 
             <div style="margin-top:10px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
                 <span>🔍 Saved Notes</span>
-                <div id="pageNav">
+                <div>
                     <button class="page-btn" onclick="changePage(-1)"><</button>
-                    <span id="pageNum" style="font-size:10px;">1</span>
+                    <span id="pageNum" style="font-size:11px;">1/1</span>
                     <button class="page-btn" onclick="changePage(1)">></button>
                 </div>
             </div>
-            <input id="searchInput" class="input-box" placeholder="제목/내용 검색" onkeyup="resetPageAndFilter()" style="width:95%;">
+            <input id="searchInput" class="input-box" placeholder="검색..." onkeyup="resetPageAndFilter()" style="width:100%;">
             <div id="notesList" class="saved-notes-list"></div>
         </div>
 
-        <!-- 중앙: 성경 본문 (JSON 연동) -->
+        <!-- 성경 패널 -->
         <div class="bible-panel">
-            <div style="font-weight:bold;margin-bottom:5px">📖 성경 본문 조회</div>
+            <div style="font-weight:bold;margin-bottom:5px">📖 성경 본문</div>
             <div style="display:flex; flex-direction:column; gap:5px; margin-bottom:5px; background:var(--win-face); padding:8px; border:1px solid #808080;">
-                <select id="bibleBook" class="input-box">
+                <select id="bibleBook" class="input-box" style="width:100%;">
                     <optgroup label="구약성경">
                         <option>창세기</option><option>출애굽기</option><option>레위기</option><option>민수기</option><option>신명기</option>
                         <option>여호수아</option><option>사사기</option><option>루기</option><option>사무엘상</option><option>사무엘하</option>
@@ -114,26 +119,24 @@ button {
                     </optgroup>
                 </select>
                 <div style="display:flex; gap:3px; align-items:center;">
-                    <input id="bibleCh" class="input-box" placeholder="장" style="width:35px">
-                    <input id="bibleStart" class="input-box" placeholder="시작" style="width:35px">
+                    <input id="bibleCh" class="input-box" placeholder="장" style="width:45px">
+                    <input id="bibleStart" class="input-box" placeholder="시작" style="width:45px">
                     <span>~</span>
-                    <input id="bibleEnd" class="input-box" placeholder="끝" style="width:35px">
+                    <input id="bibleEnd" class="input-box" placeholder="끝" style="width:45px">
                     <button onclick="loadBible()" style="margin-left:auto;">보기</button>
-                    <button onclick="appendBibleToNote()" title="노트에 추가">✍️</button>
+                    <button onclick="appendBibleToNote()">✍️</button>
                 </div>
             </div>
             <div id="bibleView" class="bible-view"></div>
         </div>
 
-        <!-- 우측: 설교 노트 -->
+        <!-- 메인 에디터 -->
         <div class="main-editor">
             <div style="font-weight:bold;">📝 Sermon Note</div>
-            <div style="background:var(--win-face); padding:8px; border:1px solid #808080;">
-                <input id="titleInput" class="input-box" placeholder="설교 제목 (달력에서 날짜를 먼저 클릭하세요)">
-            </div>
+            <input id="titleInput" class="input-box" placeholder="여기에 설교 제목을 입력하세요 (달력 날짜 먼저 클릭)">
             <textarea id="noteContent" class="input-box" placeholder="말씀의 은혜를 기록하세요..."></textarea>
             <div style="display:flex; gap:5px; justify-content: flex-end;">
-                <button onclick="saveNote()" style="font-weight:bold;">Save (S)</button>
+                <button onclick="saveNote()">Save (S)</button>
                 <button onclick="deleteNote()" style="color:red;">Delete</button>
                 <button onclick="resetForm()">New</button>
             </div>
@@ -144,74 +147,46 @@ button {
 <input type="hidden" id="dateInput">
 
 <script>
-let notes = JSON.parse(localStorage.getItem('bible_notes_win98_final') || '[]');
+let notes = JSON.parse(localStorage.getItem('bible_notes_win98_v2') || '[]');
 let currentViewDate = new Date();
 let selectedId = null;
 let currentPage = 1;
 const pageSize = 8;
-let cachedBible = null; // JSON 데이터를 저장할 변수
+let cachedBible = null;
 
+// [함수: 성경 로드]
 async function loadBible() {
-    const bookName = document.getElementById('bibleBook').value; // 예: 창세기
-    const chNum = document.getElementById('bibleCh').value;      // 예: 1
-    const sNum = parseInt(document.getElementById('bibleStart').value);
-    const eNum = parseInt(document.getElementById('bibleEnd').value) || sNum;
+    const book = document.getElementById('bibleBook').value;
+    const ch = document.getElementById('bibleCh').value;
+    const s = parseInt(document.getElementById('bibleStart').value);
+    const e = parseInt(document.getElementById('bibleEnd').value) || s;
     const view = document.getElementById('bibleView');
 
-    if(!chNum || isNaN(sNum)) return alert("장과 절을 입력하세요.");
+    if(!ch || isNaN(s)) return alert("장과 절을 입력하세요.");
 
     try {
         if (!cachedBible) {
             view.innerHTML = "데이터 로딩 중...";
             const response = await fetch('bible.json');
-            if (!response.ok) throw new Error("파일을 찾을 수 없습니다.");
-            cachedBible = await response.json(); // 전체 배열 로드
+            cachedBible = await response.json();
         }
-
-        // 1. 해당 성경 찾기 (korean 필드 매칭)
-        const bookData = cachedBible.find(item => item.korean === bookName);
-        if (!bookData) {
-            view.innerHTML = `<div style="color:red;">'${bookName}' 데이터를 찾을 수 없습니다.</div>`;
-            return;
-        }
-
-        // 2. 해당 장(Chapter) 찾기
-        const chapterData = bookData.chapters.find(c => String(c.chapterNum) === String(chNum));
-        if (!chapterData) {
-            view.innerHTML = `<div style="color:red;">${bookName} ${chNum}장의 데이터가 없습니다.</div>`;
-            return;
-        }
-
-        // 3. 본문 출력 (시작절부터 끝절까지 필터링)
-        view.innerHTML = `<div style="font-weight:bold; color:blue; border-bottom:1px solid #eee; margin-bottom:5px;">[${bookName} ${chNum}:${sNum}~${eNum}]</div>`;
         
-        const verses = chapterData.verses.filter(v => {
-            const vNum = parseInt(v.verseNum);
-            return vNum >= sNum && vNum <= eNum;
-        });
-
-        if (verses.length === 0) {
-            view.innerHTML += "<div>해당 절의 데이터가 없습니다.</div>";
-            return;
-        }
-
+        // JSON 구조에 따른 데이터 매칭 (배열 형식 대응)
+        const bookData = cachedBible.find(item => item.korean === book);
+        if(!bookData) throw new Error();
+        const chapterData = bookData.chapters.find(c => String(c.chapterNum) === String(ch));
+        
+        view.innerHTML = `<div style="font-weight:bold; color:blue; margin-bottom:5px;">[${book} ${ch}:${s}~${e}]</div>`;
+        const verses = chapterData.verses.filter(v => v.verseNum >= s && v.verseNum <= e);
         verses.forEach(v => {
-            const p = document.createElement('div');
-            p.style.marginBottom = "4px";
-            p.innerHTML = `<b style="color:#888; font-size:10px; margin-right:5px;">${v.verseNum}</b> ${v.verse}`;
-            view.appendChild(p);
+            view.innerHTML += `<div><b style="color:#888; font-size:12px; margin-right:5px;">${v.verseNum}</b> ${v.verse}</div>`;
         });
-
-    } catch (err) {
-        console.error(err);
-        view.innerHTML = `<div style="color:red; font-size:11px;">
-            <b>파일을 불러올 수 없습니다.</b><br>
-            반드시 VS Code 하단의 <b>Port: 5500</b> (Live Server) 버튼을 눌러서 실행 중인지 확인하세요!
-        </div>`;
+    } catch (e) {
+        view.innerHTML = `<div style="color:red;">데이터를 찾을 수 없거나 파일 로드에 실패했습니다.</div>`;
     }
 }
 
-// 2. 달력 렌더링 (요일 색상 포함)
+// [함수: 달력]
 function renderCalendar(){
     const grid = document.getElementById('calendarGrid');
     grid.innerHTML = '';
@@ -232,7 +207,6 @@ function renderCalendar(){
         if(dayIdx === 0) div.classList.add('sun');
         if(dayIdx === 6) div.classList.add('sat');
         div.innerText = i;
-        
         if(notes.some(n => n.date === dStr)) div.classList.add('has-note');
         if(document.getElementById('dateInput').value === dStr) div.classList.add('selected-day');
 
@@ -247,7 +221,7 @@ function renderCalendar(){
     }
 }
 
-// 3. 노트 기능 (저장/삭제/목록/페이지네이션)
+// [기능: 저장/삭제/필터]
 function saveNote(){
     const date = document.getElementById('dateInput').value;
     const title = document.getElementById('titleInput').value;
@@ -262,8 +236,7 @@ function saveNote(){
     } else {
         notes.push(data);
     }
-
-    localStorage.setItem('bible_notes_win98_final', JSON.stringify(notes));
+    localStorage.setItem('bible_notes_win98_v2', JSON.stringify(notes));
     alert("저장되었습니다.");
     renderCalendar();
     resetPageAndFilter();
@@ -273,17 +246,10 @@ function filterNotes(){
     const q = document.getElementById('searchInput').value.toLowerCase();
     const list = document.getElementById('notesList');
     list.innerHTML = '';
-    
-    const filtered = notes.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q))
-                          .sort((a,b) => b.date.localeCompare(a.date));
-
+    const filtered = notes.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)).sort((a,b) => b.date.localeCompare(a.date));
     const totalPages = Math.ceil(filtered.length / pageSize) || 1;
-    if(currentPage < 1) currentPage = 1;
-    if(currentPage > totalPages) currentPage = totalPages;
     document.getElementById('pageNum').innerText = `${currentPage}/${totalPages}`;
-    
     const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-
     pageItems.forEach(n => {
         const div = document.createElement('div');
         div.className = 'note-item';
@@ -301,7 +267,7 @@ function filterNotes(){
 
 function appendBibleToNote(){
     const bibleText = document.getElementById('bibleView').innerText;
-    if(bibleText.length < 10) return;
+    if(bibleText.length < 5) return;
     document.getElementById('noteContent').value += `\n\n${bibleText}\n`;
 }
 
@@ -312,14 +278,15 @@ function resetForm(date = '') {
     if(!date) {
         document.getElementById('dateInput').value = '';
         document.getElementById('selectedDateDisplay').innerText = `(날짜 선택)`;
+        document.querySelectorAll('.day').forEach(d => d.classList.remove('selected-day'));
     }
 }
 
 function deleteNote(){
-    if(!selectedId) return;
+    if(!selectedId) return alert("기록을 먼저 선택하세요.");
     if(confirm("기록을 삭제하시겠습니까?")) {
         notes = notes.filter(n => n.id !== selectedId);
-        localStorage.setItem('bible_notes_win98_final', JSON.stringify(notes));
+        localStorage.setItem('bible_notes_win98_v2', JSON.stringify(notes));
         resetForm(); renderCalendar(); filterNotes();
     }
 }
