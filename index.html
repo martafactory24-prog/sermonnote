@@ -8,35 +8,56 @@
     --win-bg:#c0c0c0;--win-face:#dfdfdf;--win-off-white:#f5f5dc;
     --win-border-light:#ffffff;--win-border-dark:#808080;--win-border-deep:#000000;--win-blue:#000080;
 }
-body{background:#008080;font-family:Tahoma;margin:20px;font-size:12px; color:#000;}
-.window{background:var(--win-bg);border:2px solid;border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light);padding:2px;width:1080px;margin:0 auto}
-.title-bar{background:var(--win-blue);color:#fff;padding:3px 5px;display:flex;justify-content:space-between;font-weight:bold;}
-.content{display:flex;gap:5px;padding:10px}
-.input-box{background:var(--win-off-white);border:2px solid;border-color:var(--win-border-dark) var(--win-border-light) var(--win-border-light) var(--win-border-dark);padding:5px; font-size:12px; outline:none;}
-.sidebar{width:260px;display:flex;flex-direction:column;gap:10px}
-.bible-panel{width:320px;display:flex;flex-direction:column}
-.bible-view{flex:1;background:#fff;border:2px inset #808080;padding:8px;overflow-y:auto; min-height: 250px; font-size:11px; line-height:1.6;}
+body { background:#008080; font-family:Tahoma, sans-serif; margin:10px; font-size:14px; color:#000; }
 
-/* 달력 스타일 */
-.day { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid transparent; background:#fff; }
-.sun { color: red !important; }
-.sat { color: blue !important; }
-.day:hover { background:#e1e1e1; border:1px solid #fff; }
-.has-note { font-weight:bold; background: #dcdcdc !important; border: 1px dotted #808080; }
-.selected-day { background: var(--win-blue) !important; color: white !important; }
+/* 메인 윈도우 크기 태블릿 대응 */
+.window { 
+    background:var(--win-bg); border:2px solid; 
+    border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light);
+    padding:2px; width:98%; max-width:1200px; margin:0 auto; 
+}
 
-/* 목록 스타일 */
-.saved-notes-list{height:180px; background:#fff; border:2px inset #808080; margin-top:5px; overflow-y:auto;}
-.note-item{padding:4px; border-bottom:1px solid #eee; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.note-item:hover{background:var(--win-blue); color:#fff}
+.title-bar { background:var(--win-blue); color:#fff; padding:5px 8px; display:flex; justify-content:space-between; font-weight:bold; font-size:14px; }
+.content { display:flex; gap:8px; padding:10px; flex-wrap: wrap; } /* 태블릿에서 줄바꿈 대응 */
 
-.main-editor{flex:1; display:flex; flex-direction:column; gap:8px}
-#titleInput, #noteContent { width: 100%; box-sizing: border-box; }
-textarea{flex:1; min-height:250px; font-family:Tahoma; font-size:12px;}
+.input-box { 
+    background:var(--win-off-white); border:2px solid; 
+    border-color:var(--win-border-dark) var(--win-border-light) var(--win-border-light) var(--win-border-dark);
+    padding:8px; font-size:15px; outline:none; /* 입력창 폰트 키움 */
+}
 
-button{padding:2px 8px; border:2px solid; border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light); background:var(--win-bg); cursor:pointer; font-size:11px;}
-button:active{border-color:var(--win-border-deep) var(--win-border-light) var(--win-border-light) var(--win-border-deep)}
-.page-btn { padding: 1px 5px; font-size: 10px; }
+/* 사이드바 너비 조정 */
+.sidebar { width: 300px; display:flex; flex-direction:column; gap:10px; }
+.bible-panel { width: 350px; display:flex; flex-direction:column; }
+
+/* 성경 본문 가독성 핵심 수정 */
+.bible-view { 
+    flex:1; background:#fff; border:2px inset #808080; padding:15px; 
+    overflow-y:auto; min-height: 300px; 
+    font-size:18px; /* 성경 본문 폰트 대폭 확대 */
+    line-height:1.8; letter-spacing: -0.5px;
+}
+.bible-view b { color:#2b4b9b; margin-right:8px; font-size:14px; }
+
+/* 달력 숫자 크기 조정 */
+.day { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size:16px; font-weight:bold; }
+
+/* 리스트 항목 가독성 */
+.note-item { padding:8px; border-bottom:1px solid #eee; font-size:14px; }
+
+/* 설교 기록 본문 폰트 확대 */
+.main-editor { flex:1; display:flex; flex-direction:column; gap:10px; min-width: 400px; }
+textarea { 
+    flex:1; min-height:350px; font-family: 'Malgun Gothic', sans-serif; 
+    font-size:18px; /* 기록장 폰트 대폭 확대 */
+    line-height:1.6; padding:15px;
+}
+
+button { 
+    padding:6px 12px; border:2px solid; 
+    border-color:var(--win-border-light) var(--win-border-deep) var(--win-border-deep) var(--win-border-light);
+    background:var(--win-bg); cursor:pointer; font-size:14px; font-weight:bold;
+}
 </style>
 </head>
 <body>
